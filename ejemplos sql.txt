@@ -1,0 +1,63 @@
+-- Inserción de 4 registros en la tabla Medicos
+INSERT INTO Medicos (nombre_completo, especialidad, licencia_profesional)
+VALUES 
+('Alejandro Gaviria', 'Cardiología', 'MP-99823'),
+('Beatriz Restrepo', 'Pediatría', 'MP-44512'),
+('Carlos Montoya', 'Neurología', 'MP-77210'),
+('Diana Turbay', 'Medicina General', 'MP-11205');
+
+-- Inserción de 4 registros en la tabla Pacientes
+INSERT INTO Pacientes (nombre_completo, fecha_nacimiento, telefono, documento_identidad)
+VALUES 
+('Juan Pérez', '1985-05-20', '3001234567', '10102030'),
+('María López', '1992-11-12', '3159876543', '20203040'),
+('Andrés Castro', '1978-02-28', '3204567890', '30304050'),
+('Elena Gómez', '2005-08-15', '3116543210', '40405060');
+
+-- Inserción de 4 registros en la tabla Citas
+-- Nota: Los IDs (1 a 4) corresponden a los registros insertados arriba
+INSERT INTO Citas (medico_id, paciente_id, fecha_hora, motivo_consulta, estado)
+VALUES 
+(1, 1, '2026-06-01 09:00:00', 'Chequeo de presión arterial', 'pendiente'),
+(2, 4, '2026-06-01 10:30:00', 'Control de crecimiento y desarrollo', 'completada'),
+(3, 2, '2026-06-02 14:00:00', 'Migrañas recurrentes', 'pendiente'),
+(4, 3, '2026-06-02 16:15:00', 'Dolor abdominal persistente', 'cancelada');
+
+SELECT 
+    m.nombre_completo AS medico, 
+    m.especialidad, 
+    c.fecha_hora, 
+    c.estado
+FROM Medicos m
+LEFT JOIN Citas c ON m.medico_id = c.medico_id;
+
+
+SELECT 
+    p.nombre_completo AS paciente, 
+    c.fecha_hora, 
+    c.motivo_consulta
+FROM Citas c
+RIGHT JOIN Pacientes p ON c.paciente_id = p.paciente_id;
+
+SELECT 
+    m.nombre_completo, 
+    COUNT(c.cita_id) AS total_citas
+FROM Medicos m
+LEFT JOIN Citas c ON m.medico_id = c.medico_id
+GROUP BY m.nombre_completo;
+
+SELECT 
+    estado, 
+    COUNT(*) AS cantidad
+FROM Citas
+GROUP BY estado;
+
+SELECT nombre_completo, documento_identidad
+FROM Pacientes
+ORDER BY nombre_completo ASC
+LIMIT 2;
+
+SELECT nombre_completo, documento_identidad
+FROM Pacientes
+ORDER BY nombre_completo ASC
+LIMIT 2 OFFSET 2;
